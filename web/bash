@@ -1,0 +1,17 @@
+→ Building web/ and deploying 'simplyleeg' to Netlify (production)…
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+❯ Version
+  @netlify/build 36.3.5
+​
+❯ Flags
+  deployId: 6a84de97b37ad44a6073673d
+​
+Configuration error                                           
+────────────────────────────────────────────────────────────────
+​
+  Error message
+  Failed retrieving site data for site simplyleeg: Not Found. Double-check your login status with 'netlify status' or contact support with details of your error.
+​

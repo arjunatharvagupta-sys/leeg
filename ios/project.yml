@@ -1,0 +1,74 @@
+# XcodeGen spec — regenerate the Xcode project with:
+#   ./scripts/bootstrap.sh        (downloads a project-local XcodeGen, generates the project)
+#   xcodegen generate             (if you already have XcodeGen installed)
+#
+# The generated LeagueMvp.xcodeproj is gitignored; CI runs `xcodegen generate`.
+
+name: LeagueMvp
+
+options:
+  bundleIdPrefix: com.simplyleeg
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  xcodeVersion: "16.4"
+
+packages:
+  supabase-swift:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.0.0
+  LeagueCore:
+    path: LeagueCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  LeagueMvp:
+    type: application
+    platform: iOS
+    sources:
+      - path: LeagueMvp
+    resources:
+      - path: Resources
+    dependencies:
+      - package: supabase-swift
+        product: Supabase
+      - package: LeagueCore
+        product: LeagueCore
+    preBuildScripts:
+      - name: Generate Supabase config from web/.env
+        basedOnDependencyAnalysis: false
+        script: |
+          "${PROJECT_DIR}/scripts/generate-config.sh"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.simplyleeg.LeagueMvp
+        PRODUCT_NAME: Leeg
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIAppFonts:
+          - Jersey M54.ttf
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  LeagueMvp:
+    build:
+      targets:
+        LeagueMvp: all
+    run:
+      config: Debug
+    archive:
+      config: Release
